@@ -122,6 +122,7 @@
         <span>⚡</span> ApplyPulse AI
       </a>
       <div class="nav-links">
+        <a href="checkout.html">All Tools</a>
         <a href="https://chromewebstore.google.com/detail/applypulse-ai-ats-job-ap/bfbfckbnaneddgboaakjmnncallngbcp" target="_blank">Chrome Web Store ↗</a>
         <a href="mailto:prashant.bodake1@gmail.com">Direct Support</a>
       </div>
@@ -207,7 +208,7 @@
     const MONTHLY_PRICE_ID = 'pri_01m48qnk81hv9t596abbd3zaqt';
     const LIFETIME_PRICE_ID = 'pri_01m5md4skhn8vmpmsfb50d0h2g';
     const EXTENSION_ID = 'bfbfckbnaneddgboaakjmnncallngbcp';
-    const VERIFICATION_ENDPOINT = 'https://73pdnyhiz4jymx3lonevxxvmdq0cnmtc.lambda-url.us-east-1.on.aws/v1/entitlement/verify';
+    const VERIFICATION_ENDPOINT = 'https://5ckcstr2n5mezzcxd7652g6jn40webrs.lambda-url.us-east-1.on.aws/v1/entitlement/verify';
 
     let currentPlan = 'lifetime';
     let paddleInitialized = false;
@@ -290,6 +291,7 @@
       }
 
       // 1. Verify with live AWS Cloud gateway
+      const statusEl = document.getElementById('activation-status-msg');
       try {
         const vResp = await fetch(VERIFICATION_ENDPOINT, {
           method: 'POST',
@@ -298,6 +300,19 @@
         });
         const vData = await vResp.json();
         console.log('[ApplyPulse] Live AWS Gateway Verification:', vData);
+        if (statusEl && statusEl.style.display === 'none') {
+          statusEl.textContent = '';
+          const span = document.createElement('span');
+          if (vResp.ok && vData.success) {
+            span.style.cssText = 'color:#818cf8; font-weight:700; font-size:14px;';
+            span.textContent = '✅ Order verified by cloud gateway. Copy the ID above if using Edge or manual activation.';
+          } else {
+            span.style.cssText = 'color:#fbbf24; font-weight:600; font-size:13px;';
+            span.textContent = '⏳ Verification status: ' + (vData.error || 'Pending settlement. Retry in extension popup in 30s.');
+          }
+          statusEl.appendChild(span);
+          statusEl.style.display = 'block';
+        }
       } catch (e) {
         console.warn('[ApplyPulse] Gateway pre-verification note:', e);
       }

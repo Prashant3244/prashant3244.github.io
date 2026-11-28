@@ -91,6 +91,8 @@
     <header>
       <a href="index.html" class="logo">⚡ SheetPulse Pro</a>
       <div class="nav-links">
+        <a href="checkout.html">All Tools</a>
+        <a href="https://microsoftedge.microsoft.com/addons/detail/dppldblflfmdijocclbmbndndhhlgeik" target="_blank" rel="noopener">Edge Add-ons ↗</a>
         <a href="mailto:prashant.bodake1@gmail.com">Direct Support</a>
       </div>
     </header>
@@ -117,7 +119,7 @@
 
     <!-- Plan Switcher -->
     <div class="plan-switch-container">
-      <button id="btn-plan-lifetime" class="plan-btn active" onclick="selectPlan('lifetime')">⚡ Early Bird Lifetime ($24)</button>
+      <button id="btn-plan-lifetime" class="plan-btn active" onclick="selectPlan('lifetime')">⚡ Early Bird Lifetime ($29)</button>
       <button id="btn-plan-monthly" class="plan-btn" onclick="selectPlan('monthly')">Monthly Plan ($4.99/mo)</button>
     </div>
 
@@ -132,7 +134,7 @@
       <div class="plan-badge" id="plan-badge">EARLY BIRD LTD</div>
       <div class="plan-title" id="plan-title">SheetPulse Pro Lifetime</div>
       <div class="plan-desc" id="plan-desc">Pay once, own forever. Unlock unlimited web table extraction, multi-page crawling, and Excel export without recurring fees.</div>
-      <div class="plan-price" id="plan-price">$24 <span>one-time payment</span></div>
+      <div class="plan-price" id="plan-price">$29 <span>one-time payment</span></div>
       
       <ul class="plan-features">
         <li>Unlimited rows per export (Free tier has 100 row ceiling)</li>
@@ -145,7 +147,7 @@
       </ul>
 
       <button id="btn-pay-paddle" class="btn-checkout" onclick="startPaddleCheckout()">
-        ⚡ Get SheetPulse Lifetime ($24)
+        ⚡ Get SheetPulse Lifetime ($29)
       </button>
 
       <button id="btn-retry" class="btn-fallback" onclick="startPaddleCheckout()">
@@ -174,7 +176,8 @@
     const PADDLE_TOKEN = 'live_828ae5ae41898b49618cac77f4e';
     const MONTHLY_PRICE_ID = 'pri_01m48qe0sqbnnn36kwyrdx10xx';
     const LIFETIME_PRICE_ID = 'pri_01m5maskrwp0ks1bzfet7p654p';
-    const VERIFICATION_ENDPOINT = 'https://73pdnyhiz4jymx3lonevxxvmdq0cnmtc.lambda-url.us-east-1.on.aws/v1/entitlement/verify';
+    const EXTENSION_ID = 'eakclgfeidapfgdgnpgnhhhmakbofefb';
+    const VERIFICATION_ENDPOINT = 'https://5ckcstr2n5mezzcxd7652g6jn40webrs.lambda-url.us-east-1.on.aws/v1/entitlement/verify';
 
     let currentPlan = 'lifetime';
     let paddleInitialized = false;
@@ -195,8 +198,8 @@
         badge.innerText = 'EARLY BIRD LTD';
         title.innerText = 'SheetPulse Pro Lifetime';
         desc.innerText = 'Pay once, own forever. Unlock unlimited web table extraction, multi-page crawling, and Excel export without recurring fees.';
-        price.innerHTML = '$24 <span>one-time payment</span>';
-        btnPay.innerText = '⚡ Get SheetPulse Lifetime ($24)';
+        price.innerHTML = '$29 <span>one-time payment</span>';
+        btnPay.innerText = '⚡ Get SheetPulse Lifetime ($29)';
       } else {
         btnMonth.classList.add('active');
         btnLife.classList.remove('active');
@@ -239,7 +242,8 @@
       const priceId = (currentPlan === 'lifetime') ? LIFETIME_PRICE_ID : MONTHLY_PRICE_ID;
       try {
         Paddle.Checkout.open({
-          items: [{ priceId: priceId, quantity: 1 }]
+          items: [{ priceId: priceId, quantity: 1 }],
+          customData: { product: 'sheetpulse' }
         });
       } catch (err) {
         console.error('Paddle open error:', err);
@@ -250,6 +254,7 @@
     async function showOrderSuccess(orderId) {
       const box = document.getElementById('success-box');
       const text = document.getElementById('order-id-text');
+      const statusEl = document.getElementById('activation-status-msg');
       if (box && text) {
         text.innerText = orderId;
         box.style.display = 'block';
@@ -261,12 +266,53 @@
         const vResp = await fetch(VERIFICATION_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ orderId: orderId })
+          body: JSON.stringify({ orderId: orderId, extensionId: EXTENSION_ID, product: 'sheetpulse' })
         });
         const vData = await vResp.json();
         console.log('[SheetPulse] Live AWS Gateway Verification:', vData);
+        if (statusEl && statusEl.style.display === 'none') {
+          statusEl.textContent = '';
+          const span = document.createElement('span');
+          if (vResp.ok && vData.success) {
+            span.style.cssText = 'color:#34d399; font-weight:700; font-size:14px;';
+            span.textContent = '✅ Order verified by cloud gateway. Copy the ID above if using Edge or manual activation.';
+          } else {
+            span.style.cssText = 'color:#fbbf24; font-weight:600; font-size:13px;';
+            span.textContent = '⏳ Verification status: ' + (vData.error || 'Pending settlement. Retry in extension popup in 30s.');
+          }
+          statusEl.appendChild(span);
+          statusEl.style.display = 'block';
+        }
       } catch (e) {
         console.warn('[SheetPulse] Gateway pre-verification note:', e);
+      }
+
+      // 2. Auto-Activate Extension in Background via externally_connectable
+      if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.sendMessage) {
+        try {
+          chrome.runtime.sendMessage(EXTENSION_ID, {
+            action: 'ACTIVATE_LICENSE',
+            key: orderId
+          }, (res) => {
+            console.log('[SheetPulse] Auto-activation response:', res);
+            if (res && res.success) {
+              const instrEl = document.getElementById('activation-instruction-msg');
+              if (statusEl) {
+                statusEl.textContent = '';
+                const s1 = document.createElement('span');
+                s1.style.cssText = 'color:#10b981; font-weight:800; font-size:15px;';
+                s1.textContent = '🎉 SheetPulse Pro Activated Automatically in Your Browser!';
+                statusEl.appendChild(s1);
+                statusEl.style.display = 'block';
+              }
+              if (instrEl) {
+                instrEl.style.display = 'none';
+              }
+            }
+          });
+        } catch (e) {
+          console.warn('[SheetPulse] Chrome external messaging error:', e);
+        }
       }
     }
 

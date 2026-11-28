@@ -9,10 +9,13 @@
     (function() {
       const params = new URLSearchParams(window.location.search);
       const plan = (params.get('plan') || params.get('product') || '').toLowerCase();
+      const qs = window.location.search || '';
       if (plan.includes('arbitrage')) {
-        window.location.replace('checkout-arbitrage.html');
+        window.location.replace('checkout-arbitrage.html' + qs);
       } else if (plan.includes('apply')) {
-        window.location.replace('checkout-applypulse.html');
+        window.location.replace('checkout-applypulse.html' + qs);
+      } else if (plan.includes('sheet')) {
+        window.location.replace('checkout-sheetpulse.html' + qs);
       }
     })();
   </script>
@@ -66,6 +69,7 @@
         <a href="index.html">ArbitragePulse</a>
         <a href="checkout-arbitrage.html">Arbitrage Checkout</a>
         <a href="checkout-applypulse.html">ApplyPulse Checkout</a>
+        <a href="checkout-sheetpulse.html">SheetPulse Checkout</a>
       </div>
     </header>
 
@@ -79,9 +83,9 @@
       <!-- Card 1: ArbitragePulse Pro -->
       <a href="checkout-arbitrage.html" class="portal-card card-arb">
         <div>
-          <div style="font-size: 11px; font-weight: 800; color: var(--emerald); text-transform: uppercase;">E-Commerce & FBA Sourcing</div>
+          <div style="font-size: 11px; font-weight: 800; color: var(--emerald); text-transform: uppercase;">E-Commerce &amp; FBA Sourcing</div>
           <div class="card-title">ArbitragePulse Pro</div>
-          <div class="card-price">$4.99 <span>/ month</span></div>
+          <div class="card-price">$4.99 <span>/ mo or $29 lifetime</span></div>
           <div class="card-desc">For Amazon FBA and retail arbitrage sellers sourcing across Walmart, eBay, and Google Shopping.</div>
         </div>
         <div class="btn-portal-arb">⚡ Go to ArbitragePulse Checkout ↗</div>
@@ -92,10 +96,21 @@
         <div>
           <div style="font-size: 11px; font-weight: 800; color: var(--indigo); text-transform: uppercase;">Job Application Copilot</div>
           <div class="card-title">ApplyPulse AI Pro</div>
-          <div class="card-price">$4.99 <span>/ month</span></div>
+          <div class="card-price">$4.99 <span>/ mo or $9 lifetime</span></div>
           <div class="card-desc">For active job applicants automating 1-click ATS applications across Workday, Greenhouse, and Lever.</div>
         </div>
         <div class="btn-portal-app">🚀 Go to ApplyPulse Checkout ↗</div>
+      </a>
+
+      <!-- Card 3: SheetPulse Pro -->
+      <a href="checkout-sheetpulse.html" class="portal-card card-arb">
+        <div>
+          <div style="font-size: 11px; font-weight: 800; color: var(--cyan); text-transform: uppercase;">Web Table Extraction</div>
+          <div class="card-title">SheetPulse Pro</div>
+          <div class="card-price">$4.99 <span>/ mo or $29 lifetime</span></div>
+          <div class="card-desc">1-click web table &amp; ARIA grid exporter into clean CSV, TSV, Markdown, JSON, and Excel files.</div>
+        </div>
+        <div class="btn-portal-arb">📊 Go to SheetPulse Checkout ↗</div>
       </a>
     </div>
 

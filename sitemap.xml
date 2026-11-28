@@ -14,13 +14,19 @@
   </url>
   <url>
     <loc>https://prashant3244.github.io/checkout-applypulse.html</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://prashant3244.github.io/checkout-sheetpulse.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://prashant3244.github.io/checkout.html</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
