@@ -92,8 +92,10 @@
       <a href="index.html" class="logo">⚡ SheetPulse Pro</a>
       <div class="nav-links">
         <a href="checkout.html">All Tools</a>
+        <a href="https://chromewebstore.google.com/detail/sheetpulse-web-table-to-c/hjkahiapbefckjmoaodgnacndhellbjg" target="_blank" rel="noopener">Chrome Store ↗</a>
         <a href="https://microsoftedge.microsoft.com/addons/detail/igneoabpechbhdecaieabafkofmpinjo" target="_blank" rel="noopener">Edge Add-ons ↗</a>
-        <a href="mailto:prashant.bodake1@gmail.com">Direct Support</a>
+        <a href="sheetpulse-privacy.html">Privacy</a>
+        <a href="mailto:prashant.bodake1@gmail.com">Support</a>
       </div>
     </header>
 
@@ -139,7 +141,7 @@
       <ul class="plan-features">
         <li>Unlimited rows per export (Free tier has 100 row ceiling)</li>
         <li>Multi-Page Auto-Pagination (automatically crawls "Next" pages into 1 clean file)</li>
-        <li>Native Microsoft Excel XML (.xlsx/.xls) export with bold headers &amp; column styles</li>
+        <li>Excel XML SpreadsheetML (.xls) export with bold headers &amp; column styles</li>
         <li>Automated Data Cleaner (split full names, clean currency symbols, normalize dates)</li>
         <li>1-Click TSV clipboard copy for instant Google Sheets &amp; Notion paste</li>
         <li>100% In-Browser Local Processing (zero data sent to third-party servers)</li>
@@ -167,7 +169,7 @@
     </div>
 
     <footer>
-      <p>© 2026 SheetPulse Pro. Developer Support: <a href="mailto:prashant.bodake1@gmail.com" style="color:var(--emerald);">prashant.bodake1@gmail.com</a></p>
+      <p>© 2026 SheetPulse Pro · <a href="sheetpulse-privacy.html" style="color:var(--cyan);">Privacy Policy</a> · <a href="mailto:prashant.bodake1@gmail.com" style="color:var(--emerald);">prashant.bodake1@gmail.com</a></p>
     </footer>
   </div>
 
@@ -176,7 +178,13 @@
     const PADDLE_TOKEN = 'live_828ae5ae41898b49618cac77f4e';
     const MONTHLY_PRICE_ID = 'pri_01m48qe0sqbnnn36kwyrdx10xx';
     const LIFETIME_PRICE_ID = 'pri_01m5maskrwp0ks1bzfet7p654p';
-    const EXTENSION_ID = 'eakclgfeidapfgdgnpgnhhhmakbofefb';
+    const CHROME_EXTENSION_ID = 'hjkahiapbefckjmoaodgnacndhellbjg';
+    const EDGE_EXTENSION_ID = 'igneoabpechbhdecaieabafkofmpinjo';
+    const IS_EDGE = /\bEdg\//i.test(navigator.userAgent || '');
+    const EXTENSION_ID = IS_EDGE ? EDGE_EXTENSION_ID : CHROME_EXTENSION_ID;
+    const EXTENSION_IDS = IS_EDGE
+      ? [EDGE_EXTENSION_ID, CHROME_EXTENSION_ID]
+      : [CHROME_EXTENSION_ID, EDGE_EXTENSION_ID];
     const VERIFICATION_ENDPOINT = 'https://5ckcstr2n5mezzcxd7652g6jn40webrs.lambda-url.us-east-1.on.aws/v1/entitlement/verify';
 
     let currentPlan = 'lifetime';
@@ -275,7 +283,7 @@
           const span = document.createElement('span');
           if (vResp.ok && vData.success) {
             span.style.cssText = 'color:#34d399; font-weight:700; font-size:14px;';
-            span.textContent = '✅ Order verified by cloud gateway. Copy the ID above if using Edge or manual activation.';
+            span.textContent = '✅ Order verified by cloud gateway. Copy the ID above if manual activation is needed.';
           } else {
             span.style.cssText = 'color:#fbbf24; font-weight:600; font-size:13px;';
             span.textContent = '⏳ Verification status: ' + (vData.error || 'Pending settlement. Retry in extension popup in 30s.');
@@ -287,31 +295,38 @@
         console.warn('[SheetPulse] Gateway pre-verification note:', e);
       }
 
-      // 2. Auto-Activate Extension in Background via externally_connectable
+      // 2. Auto-Activate Extension in Background via externally_connectable (Chrome + Edge)
       if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.sendMessage) {
-        try {
-          chrome.runtime.sendMessage(EXTENSION_ID, {
-            action: 'ACTIVATE_LICENSE',
-            key: orderId
-          }, (res) => {
-            console.log('[SheetPulse] Auto-activation response:', res);
-            if (res && res.success) {
-              const instrEl = document.getElementById('activation-instruction-msg');
-              if (statusEl) {
-                statusEl.textContent = '';
-                const s1 = document.createElement('span');
-                s1.style.cssText = 'color:#10b981; font-weight:800; font-size:15px;';
-                s1.textContent = '🎉 SheetPulse Pro Activated Automatically in Your Browser!';
-                statusEl.appendChild(s1);
-                statusEl.style.display = 'block';
+        let activated = false;
+        for (const targetExtId of EXTENSION_IDS) {
+          try {
+            chrome.runtime.sendMessage(targetExtId, {
+              action: 'ACTIVATE_LICENSE',
+              key: orderId
+            }, (res) => {
+              if (chrome.runtime.lastError) {
+                return;
               }
-              if (instrEl) {
-                instrEl.style.display = 'none';
+              console.log('[SheetPulse] Auto-activation response:', targetExtId, res);
+              if (!activated && res && res.success) {
+                activated = true;
+                const instrEl = document.getElementById('activation-instruction-msg');
+                if (statusEl) {
+                  statusEl.textContent = '';
+                  const s1 = document.createElement('span');
+                  s1.style.cssText = 'color:#10b981; font-weight:800; font-size:15px;';
+                  s1.textContent = '🎉 SheetPulse Pro Activated Automatically in Your Browser!';
+                  statusEl.appendChild(s1);
+                  statusEl.style.display = 'block';
+                }
+                if (instrEl) {
+                  instrEl.style.display = 'none';
+                }
               }
-            }
-          });
-        } catch (e) {
-          console.warn('[SheetPulse] Chrome external messaging error:', e);
+            });
+          } catch (e) {
+            console.warn('[SheetPulse] Extension messaging error:', targetExtId, e);
+          }
         }
       }
     }
