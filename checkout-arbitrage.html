@@ -120,6 +120,7 @@
       <div class="nav-links">
         <a href="checkout.html">All Tools</a>
         <a href="https://chromewebstore.google.com/detail/arbitragepulse-pro-resell/cpliibcaagfckgnmmgljkdekimkfkcbe" target="_blank" rel="noopener">Chrome Store ↗</a>
+        <a href="https://microsoftedge.microsoft.com/addons/detail/hillehdkgfomnjcjcicacgpbhdjajgjg" target="_blank" rel="noopener">Edge Add-ons ↗</a>
         <a href="mailto:prashant.bodake1@gmail.com">Direct Support</a>
       </div>
     </header>
@@ -140,7 +141,7 @@
       </div>
       <div id="activation-status-msg" style="margin-top: 10px; display: none;"></div>
       <p id="activation-instruction-msg" style="font-size:13px; color:var(--text-muted); line-height:1.5;">
-        👉 Open your ArbitragePulse Chrome Extension popup ➔ paste into <strong>"Enter Order ID"</strong> and click <strong>Activate</strong>!
+        👉 Open your ArbitragePulse browser extension popup ➔ paste into <strong>"Enter Order ID"</strong> and click <strong>Activate</strong>!
       </p>
     </div>
 
@@ -203,7 +204,9 @@
     const PADDLE_TOKEN = 'live_828ae5ae41898b49618cac77f4e';
     const MONTHLY_PRICE_ID = 'pri_01m48qe0sqbnnn36kwyrdx10xx';
     const LIFETIME_PRICE_ID = 'pri_01m5maskrwp0ks1bzfet7p654p';
-    const EXTENSION_ID = 'cpliibcaagfckgnmmgljkdekimkfkcbe';
+    const CHROME_ID = 'cpliibcaagfckgnmmgljkdekimkfkcbe';
+    const EDGE_ID = 'hillehdkgfomnjcjcicacgpbhdjajgjg';
+    const EXTENSION_ID = /Edg\//.test(navigator.userAgent) ? EDGE_ID : CHROME_ID;
     const VERIFICATION_ENDPOINT = 'https://5ckcstr2n5mezzcxd7652g6jn40webrs.lambda-url.us-east-1.on.aws/v1/entitlement/verify';
 
     let currentPlan = 'lifetime';
@@ -286,6 +289,31 @@
         box.scrollIntoView({ behavior: 'smooth' });
       }
 
+      // Try the browser's extension first, then the other store's installation.
+      if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.sendMessage) {
+        const ids = /Edg\//.test(navigator.userAgent) ? [EDGE_ID, CHROME_ID] : [CHROME_ID, EDGE_ID];
+        const tryActivation = (index) => {
+          if (index >= ids.length) return;
+          try {
+            chrome.runtime.sendMessage(ids[index], { action: 'ACTIVATE_LICENSE', key: orderId }, (res) => {
+              const error = chrome.runtime.lastError;
+              if (error || !res || !res.success) { tryActivation(index + 1); return; }
+              const status = document.getElementById('activation-status-msg');
+              const instruction = document.getElementById('activation-instruction-msg');
+              if (status) {
+                status.style.color = '#10b981';
+                status.style.fontWeight = '700';
+                status.style.fontSize = '14px';
+                status.textContent = '🎉 ArbitragePulse Pro activated automatically in your browser!';
+                status.style.display = 'block';
+              }
+              if (instruction) instruction.style.display = 'none';
+            });
+          } catch (e) { tryActivation(index + 1); }
+        };
+        tryActivation(0);
+      }
+
       // 1. Verify with live AWS Cloud gateway
       const statusEl = document.getElementById('activation-status-msg');
       try {
@@ -301,7 +329,7 @@
           const span = document.createElement('span');
           if (vResp.ok && vData.success) {
             span.style.cssText = 'color:#34d399; font-weight:700; font-size:14px;';
-            span.textContent = '✅ Order verified by cloud gateway. Copy the ID above if using Edge or manual activation.';
+            span.textContent = '✅ Order verified by cloud gateway. Copy the ID above if manual activation is needed.';
           } else {
             span.style.cssText = 'color:#fbbf24; font-weight:600; font-size:13px;';
             span.textContent = '⏳ Verification status: ' + (vData.error || 'Pending settlement. Retry in extension popup in 30s.');
@@ -313,30 +341,7 @@
         console.warn('[ArbitragePulse] Gateway pre-verification note:', e);
       }
 
-      // 2. Auto-Activate Extension in Background via externally_connectable
-      if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.sendMessage) {
-        try {
-          chrome.runtime.sendMessage(EXTENSION_ID, {
-            action: 'ACTIVATE_LICENSE',
-            key: orderId
-          }, (res) => {
-            console.log('[ArbitragePulse] Auto-activation response:', res);
-            if (res && res.success) {
-              const statusEl = document.getElementById('activation-status-msg');
-              const instrEl = document.getElementById('activation-instruction-msg');
-              if (statusEl) {
-                statusEl.innerHTML = '<span style="color:#10b981; font-weight:800; font-size:15px;">🎉 ArbitragePulse Pro Activated Automatically in Your Chrome Browser!</span><br><span style="font-size:12px; color:#cbd5e1;">All Pro features are permanently unlocked.</span>';
-                statusEl.style.display = 'block';
-              }
-              if (instrEl) {
-                instrEl.style.display = 'none';
-              }
-            }
-          });
-        } catch (e) {
-          console.warn('[ArbitragePulse] Chrome external messaging error:', e);
-        }
-      }
+
     }
 
     function copyOrderId() {
