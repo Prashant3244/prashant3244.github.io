@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Amazon FBA Break-Even Calculator | ArbitragePulse Pro</title>
+<meta name="description" content="Amazon FBA Break-Even Calculator — practical examples, estimated fees and considerations for online arbitrage sellers.">
+<link rel="canonical" href="https://prashant3244.github.io/arbitrage-pulse-pro/amazon-fba-break-even-calculator.html">
+<meta property="og:title" content="Amazon FBA Break-Even Calculator | ArbitragePulse Pro">
+<meta property="og:description" content="Amazon FBA Break-Even Calculator — practical examples, estimated fees and considerations for online arbitrage sellers.">
+<meta property="og:url" content="https://prashant3244.github.io/arbitrage-pulse-pro/amazon-fba-break-even-calculator.html">
+<meta property="og:image" content="https://prashant3244.github.io/assets/arbitrage-pulse-pro/promo_marquee_1400x560.jpg">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Amazon FBA Break-Even Calculator | ArbitragePulse Pro">
+<meta name="twitter:description" content="Amazon FBA Break-Even Calculator — practical examples, estimated fees and considerations for online arbitrage sellers.">
+<meta name="twitter:image" content="https://prashant3244.github.io/assets/arbitrage-pulse-pro/promo_marquee_1400x560.jpg">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Amazon FBA Break-Even Calculator", "description": "Amazon FBA Break-Even Calculator \u2014 practical examples, estimated fees and considerations for online arbitrage sellers.", "mainEntityOfPage": "https://prashant3244.github.io/arbitrage-pulse-pro/amazon-fba-break-even-calculator.html"}</script>
+<script src="site.js" defer>
+</script>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="./">ArbitragePulse Pro</a>
+<div><a href="./#calculator">Calculator</a> <a href="./#pricing">Pricing</a> <a href="./#guides">Guides</a>
+</div>
+</nav>
+<main>
+<article>
+<h1>Amazon FBA Break-Even Calculator</h1>
+<p>Break-even price solves P − 15% of P − fulfillment − buy cost − inbound − prep − storage = 0. Maximum buy cost for a target ROI solves (P − referral − fulfillment − other costs − buy cost) ÷ buy cost = target ROI.</p>
+<section class="panel" id="calculator">
+<h2>Estimated FBA profit calculator</h2>
+<p>Fees and profits are estimates, never guaranteed. Check current Amazon fees and restrictions before buying. Estimates exclude tax on profits and other unentered costs.</p>
+<form class="calculator">
+<div class="fields">
+<label>Marketplace<select name="market"><option value="US">US ($)</option><option value="UK">UK (£)</option></select>
+</label>
+<label>Sale price <input name="price" type="number" min="0" step="0.01" value="30" required>
+</label>
+<label>Buy cost per unit <input name="cost" type="number" min="0" step="0.01" value="10" required>
+</label>
+<label>Shipping weight (lb US / kg UK)<input name="weight" type="number" min="0" step="0.01" value="1" required>
+</label>
+<label>Inbound per unit<input name="inbound" type="number" min="0" step="0.01" value="0.50" required>
+</label>
+<label>Prep per unit<input name="prep" type="number" min="0" step="0.01" value="0.50" required>
+</label>
+<label>Storage per unit<input name="storage" type="number" min="0" step="0.01" value="0.25" required>
+</label>
+<label>Target ROI (%)<input name="target" type="number" min="0" step="0.1" value="30" required>
+</label>
+</div>
+<button type="submit">Calculate estimates</button>
+<output class="results" aria-live="polite">
+</output>
+<p class="small">Illustrative standard-size fulfillment tiers and 15% referral; category, dimensions, VAT, rate changes and other fees can change actual results. ROI uses buy cost as the investment basis.</p>
+</form>
+</section>
+<p>These equations assume the entered fulfillment estimate remains constant as price changes. Category-specific referral minimums, taxes and price-dependent fees require a different calculation.</p>
+<h2>Derive the threshold</h2>
+<p>Let P be selling price, r the referral fraction, C purchase cost, F fulfillment and O other fixed per-unit costs. Profit = P(1 − r) − C − F − O. Set profit to zero and solve: break-even P = (C + F + O) ÷ (1 − r). For target ROI t on buy cost, solve P(1 − r) − F − O − C = tC, giving maximum C = [P(1 − r) − F − O] ÷ (1 + t).</p>
+<p>With P = $30, r = 15%, F = $3.65 and O = $1.25, the amount available before buy cost is $20.60. The same arithmetic works in pounds with UK-specific inputs. The existing calculator estimates F from weight; it does not calculate category-specific fees or VAT.</p>
+<table>
+<tr>
+<th>Target ROI</th>
+<th>Maximum buy cost</th>
+<th>Profit at that cost</th>
+</tr>
+<tr>
+<td>0%</td>
+<td>$20.60</td>
+<td>$0.00</td>
+</tr>
+<tr>
+<td>30%</td>
+<td>$15.85</td>
+<td>$4.75</td>
+</tr>
+<tr>
+<td>50%</td>
+<td>$13.73</td>
+<td>$6.87</td>
+</tr>
+</table>
+<p>Round a buying ceiling down to avoid exceeding the target. These closed forms assume a constant referral percentage and fixed fulfillment. Referral minimums, price brackets, low-price eligibility, VAT and changing dimensions create piecewise cases; test the resulting price in the correct fee band. A negative maximum cost means no nonnegative purchase price meets the target under these assumptions.</p>
+<h2>Build a decision, not just a spreadsheet</h2>
+<p>A sourcing estimate is a snapshot of a moving marketplace. Capture the date, marketplace, ASIN, exact variation, supplier URL, current selling price, and the number of units available at that price. Check that the product identifier, size, color, packaging and quantity match the Amazon catalog. A photograph can hide a different model or an older version. If a listing offers several variations, look at the specific variation you intend to send, not the cheapest item in a family.</p>
+<p>Next, check your own seller account for approval and restrictions before placing an order. A search result or a calculator cannot confirm that you may list a brand, product, condition or category. Review the applicable product safety, expiry, labeling and dangerous goods requirements. Keep an itemized supplier receipt or invoice and understand whether it is suitable evidence for your account. A low price does not compensate for inventory that cannot be listed.</p>
+<h2>From quote to landed cost</h2>
+<p>Divide supplier delivery, prep supplies, labeling and inbound shipping by the number of usable units, not the number initially ordered. If a case has twelve units but one is damaged, eleven units must carry the costs. Include sales tax where it is a real cost, and subtract discounts only when you can actually use them. For a multi-unit pack, multiply product cost by the number of units in the Amazon listing, then add the packaging and labor needed to make that pack. Do not assume the retailer's displayed price includes every charge.</p>
+<p>Estimate Amazon referral fees on the correct fee base and use the seller account's fee preview for the actual ASIN. Fulfillment depends on packaged dimensions, shipping weight, category and program eligibility. Placement, storage, returns processing and removal can be separate. An estimate of a few cents for storage is not a promise: longer holding times, seasonal rates and aged-inventory charges can change it. Fees and rules change, so save the source and date and rerun the numbers before buying more.</p>
+<h2>Test the downside</h2>
+<p>Run a base case and at least two stresses. First reduce the expected sale price by 10%; then increase fulfillment or inbound cost by 10%. Finally combine the two. If the decision only works at the current highest offer, it has little protection against other sellers repricing. For example, a $30 sale at a 15% referral rate loses $2.55 of contribution when the selling price falls to $27, before any price-sensitive fee changes. The same £30 to £27 movement has a £2.55 effect under the same simplifying assumptions.</p>
+<p>Review price history and competing offers, including whether Amazon itself sells the item. A displayed rank is not a guaranteed sales forecast, and a Buy Box or Featured Offer is not guaranteed. Divide a conservative monthly sales estimate among competing sellers, then ask how long your intended quantity could take to sell. If you cannot obtain reliable history, buy fewer units or skip. A small initial order limits exposure while you observe actual fees, return rates and sell-through.</p>
+<h2>US and UK checks</h2>
+<p>US sales tax depends on the transaction and seller circumstances; use your actual nonrecoverable sourcing tax rather than a universal percentage. In the UK, distinguish VAT-inclusive prices from VAT-exclusive economics and account for recoverable input VAT only where appropriate to your registration and records. Amazon fees and VAT treatment depend on your situation. Do not convert dollars to pounds and assume identical referral rates, size bands or tax treatment. Use the relevant marketplace's current fee preview, rate card and product restrictions.</p>
+<p>Record the assumptions with your decision. After a sale, reconcile the settlement report against your estimate and identify why each difference occurred. Update your prep, shipping and return allowances from actual experience. This feedback loop turns a quick calculator into a more useful buying process; no calculator can guarantee sales, account eligibility or profit.</p>
+<h2>Practical risk checklist</h2>
+<ul>
+<li>Match the exact ASIN, variation, condition and pack count.</li>
+<li>Confirm account approval, safety and dangerous goods status.</li>
+<li>Include tax, supplier shipping, prep, inbound, storage and expected returns.</li>
+<li>Check competing offers and a realistic selling price, not just a list price.</li>
+<li>Stress price and costs, limit the first order, and keep supplier records.</li>
+<li>Recheck current marketplace fees and reconcile actual settlements.</li>
+</ul>
+</article>
+<div class="panel">
+<h2>Related guides</h2>
+<ul>
+<li><a href="free-amazon-fba-profit-calculator.html">Free Amazon FBA Profit Calculator</a>
+</li>
+<li><a href="selleramp-alternative.html">SellerAmp Alternative: Compare OA Tools</a>
+</li>
+<li><a href="how-to-calculate-amazon-fba-profit-roi.html">How to Calculate Amazon FBA Profit and ROI</a>
+</li>
+<li><a href="walmart-to-amazon-online-arbitrage.html">Walmart to Amazon Online Arbitrage</a>
+</li>
+<li><a href="ebay-to-amazon-reverse-sourcing.html">eBay to Amazon Reverse Sourcing</a>
+</li>
+<li><a href="amazon-fba-break-even-calculator.html">Amazon FBA Break-Even Calculator</a>
+</li>
+<li><a href="online-arbitrage-tools-beginners.html">Online Arbitrage Tools for Beginners</a>
+</li>
+<li><a href="amazon-fba-fees-explained.html">Amazon FBA Fees Explained</a>
+</li>
+</ul><a class="button" href="https://chromewebstore.google.com/detail/cpliibcaagfckgnmmgljkdekimkfkcbe?utm_source=website&utm_medium=guide&utm_campaign=v27_launch">Install Free Chrome Extension</a>
+</div>
+</main>
+<footer><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="../checkout-arbitrage.html">Checkout</a> · <a href="mailto:prashant.bodake1@gmail.com">Support</a>
+</footer>
+</body>
+</html>
