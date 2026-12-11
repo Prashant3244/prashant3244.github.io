@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Allow: /arbitrage-pulse-pro/
+Allow: /arbitragepulse/
 Allow: /arbitrage-privacy.html
 Sitemap: https://prashant3244.github.io/sitemap.xml
