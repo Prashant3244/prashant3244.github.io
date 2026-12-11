@@ -148,7 +148,7 @@
 
     <!-- Plan Switcher -->
     <div class="plan-switch-container">
-      <button id="btn-plan-annual" class="plan-btn" onclick="selectPlan('annual')">Annual ($79/yr)</button>
+      <button id="btn-plan-annual" class="plan-btn" onclick="selectPlan('annual')">Annual ($79/yr · Save 34% · 4 mo free)</button>
       <button id="btn-plan-monthly" class="plan-btn" onclick="selectPlan('monthly')">Monthly ($9.99/mo)</button>
     </div>
 
@@ -201,7 +201,7 @@
         button.classList.toggle('active', name === currentPlan);
         button.setAttribute('aria-pressed', String(name === currentPlan));
       }
-      document.getElementById('plan-price').textContent = currentPlan === 'annual' ? '$79 / year' : '$9.99 / month';
+      document.getElementById('plan-price').textContent = currentPlan === 'annual' ? '$79 / year (4 months free)' : '$9.99 / month';
     }
     function simulateCheckout() {
       document.getElementById('simulation-status').textContent = 'Sandbox simulation: ' + currentPlan + ' plan (' + SANDBOX_PRICE_IDS[currentPlan] + '). No payment or license activation occurred.';
