@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="canonical" href="https://prashant3244.github.io/checkout-arbitrage.html">
-  <title>ArbitragePulse Pro - Dedicated Checkout & Pro Activation</title>
-  <meta name="description" content="Secure Paddle Checkout for ArbitragePulse Pro. Real-time Amazon FBA & retail arbitrage margin sentinel.">
+  <title>ArbitragePulse Pro - Dedicated Checkout &amp; Pro Activation</title>
+  <meta name="description" content="Secure Paddle Checkout for ArbitragePulse Pro. Real-time Amazon FBA &amp; retail arbitrage margin sentinel.">
   <!-- Paddle.js v2 CDN -->
-  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js" async></script>
   <style>
     :root {
       --bg: #090d16;
@@ -20,10 +20,10 @@
       --border: #1f2937;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
     .container { max-width: 760px; margin: 0 auto; padding: 20px; width: 100%; flex: 1; }
-    
-    /* Top Rating Banner */
+
+    /* Top Review Banner */
     .top-review-banner {
       background: linear-gradient(90deg, #1e293b, #0f172a);
       border-bottom: 1px solid rgba(245, 158, 11, 0.4);
@@ -43,12 +43,13 @@
       text-decoration: underline;
     }
 
-    header { padding: 20px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header { padding: 20px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .logo { font-size: 20px; font-weight: 800; color: var(--emerald); text-decoration: none; display: flex; align-items: center; gap: 8px; }
-    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; margin-left: 20px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; }
     .nav-links a:hover { color: var(--text); }
 
-    .hero { text-align: center; padding: 36px 0 24px; }
+    .hero { text-align: center; padding: 32px 0 22px; }
     .badge { background: rgba(16, 185, 129, 0.15); color: var(--emerald); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-block; margin-bottom: 12px; border: 1px solid rgba(16, 185, 129, 0.3); }
     h1 { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
     .hero p { font-size: 15px; color: var(--text-muted); max-width: 580px; margin: 0 auto; }
@@ -62,6 +63,7 @@
     .plan-switch-container {
       display: flex;
       justify-content: center;
+      flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 24px;
     }
@@ -69,7 +71,7 @@
       background: var(--card-bg);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: 8px;
       cursor: pointer;
       font-weight: 700;
@@ -83,27 +85,42 @@
     }
 
     /* Single Dedicated Plan Card */
-    .checkout-card { background: var(--card-bg); border: 2px solid var(--emerald); border-radius: 16px; padding: 36px 30px; margin: 10px auto; max-width: 540px; box-shadow: 0 10px 40px rgba(16, 185, 129, 0.08); position: relative; }
+    .checkout-card { background: var(--card-bg); border: 2px solid var(--emerald); border-radius: 16px; padding: 34px 28px; margin: 10px auto; max-width: 540px; width: 100%; box-shadow: 0 10px 40px rgba(16, 185, 129, 0.08); position: relative; }
     .plan-badge { position: absolute; top: -13px; right: 24px; background: var(--emerald); color: var(--emerald-dark); font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
     .plan-title { font-size: 24px; font-weight: 800; margin-bottom: 6px; color: #fff; }
-    .plan-price { font-size: 44px; font-weight: 800; color: var(--cyan); margin: 12px 0 6px; }
+    .plan-price { font-size: 40px; font-weight: 800; color: var(--cyan); margin: 12px 0 6px; }
     .plan-price span { font-size: 16px; color: var(--text-muted); font-weight: 500; }
-    .plan-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 22px; line-height: 1.5; }
-    .plan-features { list-style: none; margin-bottom: 28px; }
-    .plan-features li { padding: 8px 0; font-size: 14px; color: #e2e8f0; display: flex; align-items: center; gap: 8px; }
-    .plan-features li::before { content: "✓"; color: var(--emerald); font-weight: 900; }
+    .plan-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5; }
+    .plan-features { list-style: none; margin-bottom: 24px; }
+    .plan-features li { padding: 7px 0; font-size: 14px; color: #e2e8f0; display: flex; align-items: flex-start; gap: 8px; }
+    .plan-features li::before { content: "✓"; color: var(--emerald); font-weight: 900; flex-shrink: 0; }
 
-    .btn-checkout { background: linear-gradient(135deg, var(--emerald), var(--cyan)); color: #fff; padding: 16px 24px; border-radius: 8px; font-weight: 800; font-size: 16px; text-decoration: none; border: none; cursor: pointer; text-align: center; width: 100%; transition: opacity 0.2s, transform 0.2s; display: block; }
+    .btn-checkout { background: linear-gradient(135deg, var(--emerald), var(--cyan)); color: #042f2e; padding: 16px 24px; border-radius: 8px; font-weight: 800; font-size: 16px; text-decoration: none; border: none; cursor: pointer; text-align: center; width: 100%; transition: opacity 0.2s, transform 0.2s; display: block; }
     .btn-checkout:hover { opacity: 0.95; transform: translateY(-1px); }
+    .btn-checkout:disabled { opacity: 0.65; cursor: wait; transform: none; }
 
     .btn-fallback { display: block; text-align: center; margin-top: 14px; font-size: 12px; color: var(--text-muted); text-decoration: underline; background: none; border: none; cursor: pointer; width: 100%; }
     .btn-fallback:hover { color: var(--cyan); }
 
+    .checkout-status { margin-top: 12px; font-size: 13px; text-align: center; min-height: 18px; color: #cbd5e1; }
+    .checkout-status.error { color: #fca5a5; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 8px; padding: 10px 12px; }
+    .policy-links { margin-top: 14px; text-align: center; font-size: 12px; color: var(--text-muted); }
+    .policy-links a { color: #6ee7b7; text-decoration: none; }
+    .policy-links a:hover { text-decoration: underline; }
+
     /* Trust & Policies */
-    .trust-footer { margin-top: 40px; padding: 22px; background: rgba(17, 24, 39, 0.6); border-radius: 12px; border: 1px solid var(--border); text-align: center; font-size: 13px; color: var(--text-muted); }
-    .trust-badges { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 10px; font-weight: 600; color: var(--text); font-size: 13px; }
-    
-    footer { padding: 30px 0; text-align: center; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--border); margin-top: 40px; }
+    .trust-footer { margin-top: 32px; padding: 22px; background: rgba(17, 24, 39, 0.6); border-radius: 12px; border: 1px solid var(--border); text-align: center; font-size: 13px; color: var(--text-muted); }
+    .trust-badges { display: flex; justify-content: center; gap: 14px 20px; flex-wrap: wrap; margin-bottom: 10px; font-weight: 600; color: var(--text); font-size: 13px; }
+
+    footer { padding: 28px 0; text-align: center; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--border); margin-top: 36px; }
+
+    @media (max-width: 540px) {
+      .container { padding: 16px; }
+      h1 { font-size: 26px; }
+      .checkout-card { padding: 28px 18px; }
+      .plan-price { font-size: 32px; }
+      .plan-btn { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -127,7 +144,7 @@
     </header>
 
     <div class="hero">
-      <div class="badge">SANDBOX TEST MODE — Live Billing Disabled Pending Approval</div>
+      <div class="badge">SECURE PADDLE CHECKOUT</div>
       <h1>Unlock ArbitragePulse Pro</h1>
       <p>Instant automated activation, unlimited real-time margin calculations, and 14-day refund guarantee.</p>
     </div>
@@ -136,9 +153,9 @@
     <div id="success-box">
       <h2>🎉 Payment Confirmed!</h2>
       <p style="color:var(--text-muted); font-size:14px;">Your ArbitragePulse Pro access is ready. Copy your Paddle Order / Transaction ID below:</p>
-      <div style="display: flex; gap: 8px; justify-content: center; align-items: center; margin: 15px 0;">
-        <div class="order-id-display" id="order-id-text" style="margin: 0; flex: 1;">Loading ID...</div>
-        <button id="btn-copy-order-id" onclick="copyOrderId()" style="background: var(--emerald); color: #000; border: none; padding: 12px 18px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer;">📋 Copy ID</button>
+      <div style="display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 15px 0;">
+        <div class="order-id-display" id="order-id-text" style="margin: 0; flex: 1; min-width: 200px;">Loading ID...</div>
+        <button id="btn-copy-order-id" type="button" onclick="copyOrderId()" style="background: var(--emerald); color: #000; border: none; padding: 12px 18px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer;">📋 Copy ID</button>
       </div>
       <div id="activation-status-msg" style="margin-top: 10px; display: none;"></div>
       <p id="activation-instruction-msg" style="font-size:13px; color:var(--text-muted); line-height:1.5;">
@@ -148,26 +165,33 @@
 
     <!-- Plan Switcher -->
     <div class="plan-switch-container">
-      <button id="btn-plan-annual" class="plan-btn" onclick="selectPlan('annual')">Annual ($79/yr · Save 34% · 4 mo free)</button>
-      <button id="btn-plan-monthly" class="plan-btn" onclick="selectPlan('monthly')">Monthly ($9.99/mo)</button>
-    </div>
-
-    <!-- Transparent Sandbox Preview Notice -->
-    <div style="background: rgba(16, 185, 129, 0.12); border: 1px solid var(--emerald); border-radius: 10px; padding: 12px 16px; margin: 0 auto 24px; max-width: 540px; text-align: center;">
-      <span style="color: #34d399; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Sandbox Test Mode Active:</span>
-      <span style="font-size: 13px; color: #f8fafc; margin-left: 6px;">Start your free 7-day Pro trial inside the extension without a payment card. Live checkout activates only after final approval.</span>
+      <button id="btn-plan-annual" type="button" class="plan-btn" onclick="selectPlan('annual')">Annual ($79/yr · Save 34% · 4 mo free)</button>
+      <button id="btn-plan-monthly" type="button" class="plan-btn active" onclick="selectPlan('monthly')">Monthly ($9.99/mo)</button>
     </div>
 
     <!-- Single Dedicated Plan Card -->
     <div class="checkout-card" id="card-arbitrage">
-      <div class="plan-badge" id="plan-badge">SANDBOX PREVIEW</div>
-      <div class="plan-title" id="plan-title">ArbitragePulse Pro</div>
-      <div class="plan-price" id="plan-price"></div>
-      <p class="plan-desc">The 7-day Pro trial needs no card and is separate from a paid subscription. Live billing is disabled pending approval.</p>
-      <ul class="plan-features"><li>Unlimited reverse sourcing and saved ASINs</li><li>Advanced fee estimates and exports</li><li>14-day refund policy and cancellation options</li></ul>
-      <button class="btn-checkout" type="button" onclick="simulateCheckout()">Run sandbox test simulation</button>
-      <p id="simulation-status" role="status" class="plan-desc"></p>
-      <p><a href="arbitragepulse/terms.html">Refund and cancellation terms</a> · <a href="arbitragepulse/privacy.html">Privacy policy</a></p>
+      <div class="plan-badge" id="plan-badge">PRO MONTHLY</div>
+      <div class="plan-title" id="plan-title">ArbitragePulse Pro Monthly</div>
+      <div class="plan-price" id="plan-price">$9.99 <span>/ month</span></div>
+      <p class="plan-desc" id="plan-desc">Unlock unlimited reverse sourcing lookups, unlimited saved deals, CSV export, bulk evaluator, and advanced storage/VAT controls.</p>
+      <ul class="plan-features">
+        <li>Unlimited reverse sourcing across Amazon, Walmart, eBay, Argos &amp; Currys</li>
+        <li>Unlimited saved ASINs and 1-click CSV deal spreadsheet exports</li>
+        <li>Bulk sourcing evaluator, detailed storage &amp; GST/VAT presets</li>
+        <li>Instant cryptographic license activation via cloud gateway</li>
+        <li>14-day refund policy and 1-click cancellation</li>
+      </ul>
+      <button id="btn-pay-paddle" class="btn-checkout" type="button" onclick="startPaddleCheckout()">
+        ⚡ Subscribe to ArbitragePulse Pro ($9.99/mo)
+      </button>
+      <button id="btn-retry" class="btn-fallback" type="button" onclick="startPaddleCheckout()">
+        Trouble opening checkout? Click here to retry
+      </button>
+      <p id="checkout-status-msg" class="checkout-status" role="status" aria-live="polite"></p>
+      <p class="policy-links">
+        <a href="arbitragepulse/terms.html">Refund and cancellation terms</a> · <a href="arbitragepulse/privacy.html">Privacy policy</a>
+      </p>
     </div>
 
     <!-- Trust & Guarantee -->
@@ -176,9 +200,9 @@
         <span>🔒 256-bit SSL Encryption</span>
         <span>🛡️ Merchant of Record: Paddle.com</span>
         <span>💰 14-Day Money-Back Guarantee</span>
-        <span>Sandbox simulation only</span>
+        <span>⚡ Instant Activation</span>
       </div>
-      <p>This simulation does not process a payment or activate a license.</p>
+      <p>Payments are securely processed by Paddle.com Market Ltd (UK). Cancel anytime with one click.</p>
     </div>
 
     <footer>
@@ -187,27 +211,144 @@
   </div>
 
   <script>
-    // Sandbox identifiers are placeholders until a Paddle sandbox account supplies a client token and real price IDs.
-    const SANDBOX_PRICE_IDS = { monthly: 'pri_sandbox_ap_pro_monthly_999', annual: 'pri_sandbox_ap_pro_annual_7900' };
+    const PADDLE_TOKEN = 'live_828ae5ae41898b49618cac77f4e';
+    const PRICE_IDS = {
+      monthly: 'pri_01m9xaq97epcvgz84mk556w78x',
+      annual: 'pri_01m9xaq9nk4h9vrvc2xztt8nyq',
+      lifetime: 'pri_01m5maskrwp0ks1bzfet7p654p'
+    };
     const CHROME_ID = 'cpliibcaagfckgnmmgljkdekimkfkcbe';
     const EDGE_ID = 'hillehdkgfomnjcjcicacgpbhdjajgjg';
     const EXTENSION_ID = /Edg\//.test(navigator.userAgent) ? EDGE_ID : CHROME_ID;
     const VERIFICATION_ENDPOINT = 'https://5ckcstr2n5mezzcxd7652g6jn40webrs.lambda-url.us-east-1.on.aws/v1/entitlement/verify';
+
     let currentPlan = 'monthly';
+    let paddleInitialized = false;
+
+    function setCheckoutStatus(msg, isError = false) {
+      const el = document.getElementById('checkout-status-msg');
+      if (!el) return;
+      el.textContent = msg || '';
+      el.className = isError ? 'checkout-status error' : 'checkout-status';
+    }
+
     function selectPlan(plan) {
-      currentPlan = plan === 'annual' ? 'annual' : 'monthly';
+      if (plan === 'annual') currentPlan = 'annual';
+      else if (plan === 'lifetime') currentPlan = 'lifetime';
+      else currentPlan = 'monthly';
+
       for (const name of ['monthly', 'annual']) {
         const button = document.getElementById('btn-plan-' + name);
+        if (!button) continue;
         button.classList.toggle('active', name === currentPlan);
         button.setAttribute('aria-pressed', String(name === currentPlan));
       }
-      document.getElementById('plan-price').textContent = currentPlan === 'annual' ? '$79 / year (4 months free)' : '$9.99 / month';
+
+      const badge = document.getElementById('plan-badge');
+      const title = document.getElementById('plan-title');
+      const priceEl = document.getElementById('plan-price');
+      const desc = document.getElementById('plan-desc');
+      const btnPay = document.getElementById('btn-pay-paddle');
+
+      if (currentPlan === 'annual') {
+        if (badge) badge.textContent = 'SAVE 34% · BEST VALUE';
+        if (title) title.textContent = 'ArbitragePulse Pro Annual';
+        if (priceEl) priceEl.innerHTML = '$79 <span>/ year (4 months free)</span>';
+        if (desc) desc.textContent = 'Full year of ArbitragePulse Pro at $6.58/month effective rate. Includes unlimited sourcing, CSV export, and bulk evaluator.';
+        if (btnPay) btnPay.textContent = '⚡ Subscribe Annual ($79/year)';
+      } else if (currentPlan === 'lifetime') {
+        if (badge) badge.textContent = 'LEGACY LIFETIME';
+        if (title) title.textContent = 'ArbitragePulse Pro Lifetime';
+        if (priceEl) priceEl.innerHTML = '$29 <span>one-time payment</span>';
+        if (desc) desc.textContent = 'One-time payment for permanent ArbitragePulse Pro access without recurring fees.';
+        if (btnPay) btnPay.textContent = '⚡ Get Lifetime Access ($29)';
+      } else {
+        if (badge) badge.textContent = 'PRO MONTHLY';
+        if (title) title.textContent = 'ArbitragePulse Pro Monthly';
+        if (priceEl) priceEl.innerHTML = '$9.99 <span>/ month</span>';
+        if (desc) desc.textContent = 'Unlock unlimited reverse sourcing lookups, unlimited saved deals, CSV export, bulk evaluator, and advanced storage/VAT controls.';
+        if (btnPay) btnPay.textContent = '⚡ Subscribe Monthly ($9.99/mo)';
+      }
+      setCheckoutStatus('');
     }
-    function simulateCheckout() {
-      document.getElementById('simulation-status').textContent = 'Sandbox simulation: ' + currentPlan + ' plan (' + SANDBOX_PRICE_IDS[currentPlan] + '). No payment or license activation occurred.';
+
+    function ensurePaddleScriptLoaded(timeoutMs = 8000) {
+      if (typeof Paddle !== 'undefined') return Promise.resolve(true);
+      return new Promise((resolve) => {
+        const existing = document.querySelector('script[src*="cdn.paddle.com/paddle/v2/paddle.js"]');
+        if (!existing) {
+          const s = document.createElement('script');
+          s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+          s.async = true;
+          document.head.appendChild(s);
+        }
+        const started = Date.now();
+        const timer = setInterval(() => {
+          if (typeof Paddle !== 'undefined') {
+            clearInterval(timer);
+            resolve(true);
+          } else if (Date.now() - started >= timeoutMs) {
+            clearInterval(timer);
+            resolve(false);
+          }
+        }, 120);
+      });
     }
-    // Paddle Billing v2 must use Paddle.Environment.set('sandbox') before Initialize.
-    // No token or real sandbox prices have been supplied, so no checkout is opened.
+
+    function setupPaddle() {
+      if (typeof Paddle === 'undefined' || paddleInitialized) return paddleInitialized;
+      try {
+        Paddle.Initialize({
+          token: PADDLE_TOKEN,
+          eventCallback: function(event) {
+            console.log('[Paddle Event]', event);
+            if (!event) return;
+            if (event.name === 'checkout.loaded') {
+              setCheckoutStatus('');
+            } else if (event.name === 'checkout.error') {
+              const detail = event.error?.detail || event.data?.error || 'Unable to load payment checkout. Please try again or disable ad blockers.';
+              setCheckoutStatus('Checkout error: ' + detail, true);
+            } else if (event.name === 'checkout.completed' || event.name === 'checkout.payment_successful') {
+              const data = event.data || {};
+              const orderId = data.transaction_id || data.id || 'Active-' + Date.now();
+              showOrderSuccess(orderId);
+            }
+          }
+        });
+        paddleInitialized = true;
+      } catch (err) {
+        console.warn('Paddle initialization notice:', err);
+        setCheckoutStatus('Payment initialization failed: ' + (err.message || err), true);
+      }
+      return paddleInitialized;
+    }
+
+    async function startPaddleCheckout() {
+      const btnPay = document.getElementById('btn-pay-paddle');
+      if (btnPay) btnPay.disabled = true;
+      setCheckoutStatus('Opening secure Paddle checkout...');
+
+      const loaded = await ensurePaddleScriptLoaded(8000);
+      if (!loaded || !setupPaddle()) {
+        if (btnPay) btnPay.disabled = false;
+        setCheckoutStatus('Could not load Paddle payment gateway. Check your internet connection or disable content blockers and retry.', true);
+        return;
+      }
+
+      const priceId = PRICE_IDS[currentPlan] || PRICE_IDS.monthly;
+      try {
+        Paddle.Checkout.open({
+          items: [{ priceId: priceId, quantity: 1 }],
+          customData: { product: 'arbitragepulse', plan: currentPlan }
+        });
+      } catch (err) {
+        console.error('Paddle open error:', err);
+        setCheckoutStatus('Error launching checkout: ' + (err.message || err), true);
+      } finally {
+        if (btnPay) btnPay.disabled = false;
+      }
+    }
+
     async function showOrderSuccess(orderId) {
       const box = document.getElementById('success-box');
       const text = document.getElementById('order-id-text');
@@ -242,7 +383,7 @@
         tryActivation(0);
       }
 
-      // 1. Verify with live AWS Cloud gateway
+      // Verify with live AWS Cloud gateway
       const statusEl = document.getElementById('activation-status-msg');
       try {
         const vResp = await fetch(VERIFICATION_ENDPOINT, {
@@ -268,8 +409,6 @@
       } catch (e) {
         console.warn('[ArbitragePulse] Gateway pre-verification note:', e);
       }
-
-
     }
 
     function copyOrderId() {
@@ -286,6 +425,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       selectPlan(new URLSearchParams(location.search).get('plan'));
+      ensurePaddleScriptLoaded(5000).then((ok) => { if (ok) setupPaddle(); });
     });
   </script>
 </body>

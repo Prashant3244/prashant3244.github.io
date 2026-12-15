@@ -15,14 +15,19 @@
       --border: #1f2937;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
-    .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; width: 100%; }
     
-    header { padding: 20px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header { padding: 20px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .logo { font-size: 20px; font-weight: 800; color: var(--emerald); display: flex; align-items: center; gap: 8px; }
-    .nav-links { display: flex; gap: 20px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
     .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; }
     .nav-links a:hover { color: var(--text); }
+    @media (max-width: 600px) {
+      h1 { font-size: 28px; }
+      .hero { padding: 36px 0 28px; }
+      .pricing-card { padding: 28px 20px; }
+    }
 
     .hero { text-align: center; padding: 60px 0 40px; }
     .badge { background: rgba(16, 185, 129, 0.15); color: var(--emerald); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-block; margin-bottom: 16px; border: 1px solid rgba(16, 185, 129, 0.3); }
@@ -136,7 +141,7 @@
         <!-- Terms of Service -->
         <div class="legal-box" id="terms">
           <h3>📜 Terms of Service</h3>
-          <p>ArbitragePulse Pro provides product analysis, FBA fee calculation, and profit estimation tools for retail arbitrage sellers. Pro is $9.99/month or $79/year after a 7-day cardless trial. Live billing is disabled pending approval.</p>
+          <p>ArbitragePulse Pro provides product analysis, FBA fee calculation, and profit estimation tools for retail arbitrage sellers. Pro is $9.99/month or $79/year after a 7-day cardless trial. Manage or cancel anytime via Paddle.</p>
         </div>
 
         <!-- Refund Policy -->

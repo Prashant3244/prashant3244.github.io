@@ -34,9 +34,10 @@
     body { background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
     .container { max-width: 860px; margin: 0 auto; padding: 20px; width: 100%; flex: 1; }
     
-    header { padding: 20px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header { padding: 20px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .logo { font-size: 20px; font-weight: 800; color: #fff; text-decoration: none; }
-    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; margin-left: 20px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; }
     .nav-links a:hover { color: var(--text); }
 
     .hero { text-align: center; padding: 40px 0 30px; }
@@ -85,7 +86,7 @@
         <div>
           <div style="font-size: 11px; font-weight: 800; color: var(--emerald); text-transform: uppercase;">E-Commerce &amp; FBA Sourcing</div>
           <div class="card-title">ArbitragePulse Pro</div>
-          <div class="card-price">$4.99 <span>/ mo or $29 lifetime</span></div>
+          <div class="card-price">$9.99 <span>/ mo or $79 / year</span></div>
           <div class="card-desc">For Amazon FBA and retail arbitrage sellers sourcing across Walmart, eBay, and Google Shopping.</div>
         </div>
         <div class="btn-portal-arb">⚡ Go to ArbitragePulse Checkout ↗</div>
@@ -107,7 +108,7 @@
         <div>
           <div style="font-size: 11px; font-weight: 800; color: var(--cyan); text-transform: uppercase;">Web Table Extraction</div>
           <div class="card-title">SheetPulse Pro</div>
-          <div class="card-price">$4.99 <span>/ mo or $29 lifetime</span></div>
+          <div class="card-price">$9.99 <span>/ mo or $79 / year</span></div>
           <div class="card-desc">1-click web table &amp; ARIA grid exporter into clean CSV, TSV, Markdown, JSON, and Excel files.</div>
         </div>
         <div class="btn-portal-arb">📊 Go to SheetPulse Checkout ↗</div>
